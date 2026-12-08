@@ -19,7 +19,7 @@ public sealed class ChromaSpladeEmbeddingGenerator : IEmbeddingGenerator<string,
 	/// <summary>The name of the embedding function of Python, <c>ChromaCloudSpladeEmbeddingFunction</c>, in the configuration of a collection.</summary>
 	public const string EmbeddingFunctionName = "chroma-cloud-splade";
 
-	/// <summary>The model, as Chroma Cloud names it.</summary>
+	/// <summary>The model, as Chroma Cloud named it.</summary>
 	public const string ModelId = "prithivida/Splade_PP_en_v1";
 
 	/// <summary>The size of the vocabulary, the dimensions of the space of the embeddings.</summary>

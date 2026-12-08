@@ -17,6 +17,50 @@ ChromaDotNet is an independent community project that provides .NET libraries an
 dotnet add package ChromaDotNet.Embeddings --prerelease
 ```
 
+## Leaving Chroma Cloud
+
+The [wind-down notice of Chroma Cloud](https://www.trychroma.com/cloud-wind-down) gives 7 December 2026 for the end of its writes
+and 22 December 2026 for the end of its reads.
+For a collection whose configuration names `chroma-cloud-qwen` or `chroma-cloud-splade`, the clients of Chroma get the embeddings
+from the embedding service of Chroma Cloud, with a key of Chroma Cloud.
+This package and ChromaDotNet.Embeddings.Server compute the same two embedding functions without that service:
+
+- in .NET, `ChromaQwenEmbeddingGenerator` and `ChromaSpladeEmbeddingGenerator` compute them on this machine:
+  [The hosted embedding functions of Chroma Cloud](https://github.com/ChromaDotNet/ChromaDB.Embeddings#the-hosted-embedding-functions-of-chroma-cloud);
+- with the clients of Chroma for Python and JavaScript,
+  [ChromaDotNet.Embeddings.Server](https://github.com/ChromaDotNet/ChromaDB.Embeddings/blob/main/src/ChromaDotNet.Embeddings.Server/README.md),
+  a dotnet tool or a container, computes them in place of the embedding service of Chroma Cloud.
+  The clients send their texts to the address in `CHROMA_EMBED_URL`, and need a key in `CHROMA_API_KEY` also when the service
+  asks for none, as on the loopback address.
+
+With the service installed as its README says:
+
+```
+chromadotnet-embed
+```
+
+Then, where the client runs:
+
+```
+export CHROMA_EMBED_URL=http://127.0.0.1:8080
+export CHROMA_API_KEY=local
+```
+
+```js
+import { ChromaCloudQwenEmbeddingFunction, ChromaCloudQwenEmbeddingModel } from "@chroma-core/chroma-cloud-qwen";
+
+const qwen = new ChromaCloudQwenEmbeddingFunction({ model: ChromaCloudQwenEmbeddingModel.QWEN3_EMBEDDING_0p6B, task: "nl_to_code" });
+const [vector] = await qwen.generate(["A sour lemon"]);
+console.log(vector.length); // 1024
+```
+
+In our tests, with ChromaDotNet.Embeddings.Server 0.1.0-preview.1 and the JavaScript packages `@chroma-core/chroma-cloud-qwen`
+0.1.12 and `chromadb` 3.5.0, 1 − cosine between this vector and the one Chroma Cloud gave for the same text was 1.9e-6.
+A collection of Chroma 1.5.9 with `chroma-cloud-qwen` in its configuration answered a query by text through the service, with no
+change to the code.
+The CI of this repository checks both functions through the service with the Python client of chromadb 1.5.9 and with the
+JavaScript client, against the vectors that Chroma Cloud gave on 25 October 2026.
+
 ## With ChromaDotNet.Client
 
 [ChromaDotNet.Client](https://www.nuget.org/packages/ChromaDotNet.Client) 2.17.0 and later take the generator.
@@ -56,7 +100,7 @@ With an earlier version of ChromaDotNet.Client, pass these vectors to `AddAsync`
 
 ## The hosted embedding functions of Chroma Cloud
 
-Chroma Cloud computes two embedding functions on its servers: `chroma-cloud-qwen` and `chroma-cloud-splade`.
+Chroma Cloud computed two embedding functions on its servers: `chroma-cloud-qwen` and `chroma-cloud-splade`.
 This package computes them on this machine, on the CPU, with the same models in ONNX.
 It needs no account and no API key.
 
@@ -81,7 +125,7 @@ ChromaSparseEmbedding lemon = (await splade.GenerateAsync(["A sour lemon"]))[0];
 ```
 
 `GenerateAsync` embeds documents, and `Queries` embeds queries: Qwen3-Embedding reads them with different instructions, as Chroma
-Cloud does.
+Cloud did.
 The default task is `nl_to_code`, the one the Python client has instructions for.
 Its instructions are none for the documents, and "Given a question about coding, retrieval code or passage that can solve user's
 question" for the queries.
@@ -158,8 +202,8 @@ They are in `tests/ChromaDotNet.Embeddings.Tests/TestData/hosted`.
 
 Other texts can differ more than these.
 Each term that SPLADE gives here is also in the vector of Chroma Cloud.
-Chroma Cloud gives the SPLADE values in float16, and this package in float32.
-Chroma Cloud itself gives values about 0.01 apart to a text alone and to the same text in a batch.
+Chroma Cloud gave the SPLADE values in float16, and this package gives them in float32.
+Chroma Cloud itself gave values about 0.01 apart to a text alone and to the same text in a batch.
 Against onnxruntime 1.28.0 in Python, with the same files, the vectors are the same bit for bit, on the machine that wrote the
 reference.
 On other processors ONNX Runtime can run other kernels, so the tests allow a difference of 1e-4 for a value of Qwen in float32,

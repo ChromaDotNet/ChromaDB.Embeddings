@@ -14,7 +14,7 @@ public sealed class EmbeddingServerOptions
 	/// </summary>
 	public string Models { get; set; } = QwenModel + "," + SpladeModel;
 
-	/// <summary>Qwen3-Embedding-0.6B in float16, the default, as Chroma Cloud computes it, or in float32.</summary>
+	/// <summary>Qwen3-Embedding-0.6B in float16, the default, as Chroma Cloud computed it, or in float32.</summary>
 	public ChromaQwenVariant QwenVariant { get; set; } = ChromaQwenVariant.Float16;
 
 	/// <summary>
