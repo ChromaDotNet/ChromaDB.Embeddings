@@ -17,6 +17,50 @@ ChromaDotNet is an independent community project that provides .NET libraries an
 dotnet add package ChromaDotNet.Embeddings --prerelease
 ```
 
+## Leaving Chroma Cloud
+
+The [wind-down notice of Chroma Cloud](https://www.trychroma.com/cloud-wind-down) gives 7 December 2026 for the end of its writes
+and 22 December 2026 for the end of its reads.
+For a collection whose configuration names `chroma-cloud-qwen` or `chroma-cloud-splade`, the clients of Chroma get the embeddings
+from the embedding service of Chroma Cloud, with a key of Chroma Cloud.
+This package and ChromaDotNet.Embeddings.Server compute the same two embedding functions without that service:
+
+- in .NET, `ChromaQwenEmbeddingGenerator` and `ChromaSpladeEmbeddingGenerator` compute them on this machine:
+  [The hosted embedding functions of Chroma Cloud](https://github.com/ChromaDotNet/ChromaDB.Embeddings#the-hosted-embedding-functions-of-chroma-cloud);
+- with the clients of Chroma for Python and JavaScript,
+  [ChromaDotNet.Embeddings.Server](https://github.com/ChromaDotNet/ChromaDB.Embeddings/blob/main/src/ChromaDotNet.Embeddings.Server/README.md),
+  a dotnet tool or a container, computes them in place of the embedding service of Chroma Cloud.
+  The clients send their texts to the address in `CHROMA_EMBED_URL`, and need a key in `CHROMA_API_KEY` also when the service
+  asks for none, as on the loopback address.
+
+With the service installed as its README says:
+
+```
+chromadotnet-embed
+```
+
+Then, where the client runs:
+
+```
+export CHROMA_EMBED_URL=http://127.0.0.1:8080
+export CHROMA_API_KEY=local
+```
+
+```js
+import { ChromaCloudQwenEmbeddingFunction, ChromaCloudQwenEmbeddingModel } from "@chroma-core/chroma-cloud-qwen";
+
+const qwen = new ChromaCloudQwenEmbeddingFunction({ model: ChromaCloudQwenEmbeddingModel.QWEN3_EMBEDDING_0p6B, task: "nl_to_code" });
+const [vector] = await qwen.generate(["A sour lemon"]);
+console.log(vector.length); // 1024
+```
+
+In our tests, with ChromaDotNet.Embeddings.Server 0.1.0-preview.1 and the JavaScript packages `@chroma-core/chroma-cloud-qwen`
+0.1.12 and `chromadb` 3.5.0, 1 − cosine between this vector and the one Chroma Cloud gave for the same text was 1.9e-6.
+A collection of Chroma 1.5.9 with `chroma-cloud-qwen` in its configuration answered a query by text through the service, with no
+change to the code.
+The CI of this repository checks both functions through the service with the Python client of chromadb 1.5.9 and with the
+JavaScript client, against the vectors that Chroma Cloud gave on 25 October 2026.
+
 ## With ChromaDotNet.Client
 
 [ChromaDotNet.Client](https://www.nuget.org/packages/ChromaDotNet.Client) 2.17.0 and later take the generator.
