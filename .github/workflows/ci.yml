@@ -318,7 +318,7 @@ jobs:
       - name: The image for both architectures
         run: |
           version=$(dotnet msbuild src/ChromaDotNet.Embeddings.Server -getProperty:Version -nologo)
-          description="A service that computes chroma-cloud-qwen and chroma-cloud-splade as the embedding service of Chroma Cloud does. Independent project. Not affiliated with, endorsed by or sponsored by Chroma Inc. CHROMA is a registered trademark of Chroma Inc., used here only to describe compatibility."
+          description="A service that computes chroma-cloud-qwen and chroma-cloud-splade as the embedding service of Chroma Cloud did. Independent project. Not affiliated with, endorsed by or sponsored by Chroma Inc. CHROMA is a registered trademark of Chroma Inc., used here only to describe compatibility."
           docker buildx build --platform linux/amd64,linux/arm64 -f src/ChromaDotNet.Embeddings.Server/Dockerfile \
             --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
             --label "org.opencontainers.image.description=$description" --annotation "index:org.opencontainers.image.description=$description" \
@@ -430,7 +430,7 @@ jobs:
         id: image
         run: |
           version="${TAG#server-v}"
-          description="A service that computes chroma-cloud-qwen and chroma-cloud-splade as the embedding service of Chroma Cloud does. Independent project. Not affiliated with, endorsed by or sponsored by Chroma Inc. CHROMA is a registered trademark of Chroma Inc., used here only to describe compatibility."
+          description="A service that computes chroma-cloud-qwen and chroma-cloud-splade as the embedding service of Chroma Cloud did. Independent project. Not affiliated with, endorsed by or sponsored by Chroma Inc. CHROMA is a registered trademark of Chroma Inc., used here only to describe compatibility."
           docker buildx build --platform linux/amd64,linux/arm64 -f src/ChromaDotNet.Embeddings.Server/Dockerfile \
             --label "org.opencontainers.image.source=https://github.com/${GITHUB_REPOSITORY}" \
             --label "org.opencontainers.image.description=$description" --annotation "index:org.opencontainers.image.description=$description" \

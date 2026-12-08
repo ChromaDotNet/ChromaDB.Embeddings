@@ -28,7 +28,7 @@ public sealed class ChromaSpladeEmbeddingOptions
 
 	/// <summary>
 	/// The tokens of the vocabulary in <see cref="ChromaSparseEmbedding.Labels"/>, as <c>include_tokens</c> of the Python client. False by
-	/// default: the labels are null, as the service of Chroma Cloud returns them.
+	/// default: the labels are null, as the service of Chroma Cloud returned them.
 	/// </summary>
 	public bool IncludeTokens { get; set; }
 

@@ -1,6 +1,6 @@
 # ChromaDotNet.Embeddings.Server
 
-A service that computes `chroma-cloud-qwen` and `chroma-cloud-splade` as the embedding service of Chroma Cloud does, with the same requests and responses. The clients of Chroma that read `CHROMA_EMBED_URL` send their texts to it in place of `https://embed.trychroma.com`, with no change to the code or to the collections.
+A service that computes `chroma-cloud-qwen` and `chroma-cloud-splade` as the embedding service of Chroma Cloud did, with the same requests and responses. The clients of Chroma that read `CHROMA_EMBED_URL` send their texts to it in place of `https://embed.trychroma.com`, with no change to the code or to the collections.
 
 It runs Qwen3-Embedding-0.6B and SPLADE (prithivida/Splade_PP_en_v1) on the CPU with [ChromaDotNet.Embeddings](https://www.nuget.org/packages/ChromaDotNet.Embeddings). The service is separate from any database: the clients compute the embeddings and send them to their server, Chroma, VecturaDB or the distributed Chroma.
 
@@ -60,8 +60,8 @@ A model computes one request at a time, and Qwen one text at a time. Qwen in flo
 
 ## Differences from Chroma Cloud
 
-- **Qwen refuses a text of more than 8192 tokens**, counting its instruction and `<|endoftext|>`, with 413 and a message that says which text. Chroma Cloud computes texts up to 32768 tokens. Beyond 8192 tokens the attention mask of the ONNX export needs more than 4 GiB.
-- SPLADE truncates a text at 512 tokens, as Chroma Cloud does.
+- **Qwen refuses a text of more than 8192 tokens**, counting its instruction and `<|endoftext|>`, with 413 and a message that says which text. Chroma Cloud computed texts up to 32768 tokens. Beyond 8192 tokens the attention mask of the ONNX export needs more than 4 GiB.
+- SPLADE truncates a text at 512 tokens, as Chroma Cloud did.
 - The vectors are those of Chroma Cloud within the tolerances of ChromaDotNet.Embeddings: in our tests, against the vectors Chroma Cloud gave on 25 October 2026, 1 − cosine at most 3.82e-6 for Qwen in float16, and values up to 0.045 apart for SPLADE.
 
 ## Notes on the clients

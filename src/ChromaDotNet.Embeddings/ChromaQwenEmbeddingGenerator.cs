@@ -20,7 +20,7 @@ public sealed class ChromaQwenEmbeddingGenerator : IEmbeddingGenerator<string, E
 	/// <summary>The name of the embedding function of Python, <c>ChromaCloudQwenEmbeddingFunction</c>, in the configuration of a collection.</summary>
 	public const string EmbeddingFunctionName = "chroma-cloud-qwen";
 
-	/// <summary>The model, as Chroma Cloud names it.</summary>
+	/// <summary>The model, as Chroma Cloud named it.</summary>
 	public const string ModelId = "Qwen/Qwen3-Embedding-0.6B";
 
 	/// <summary>The dimensions of each vector.</summary>

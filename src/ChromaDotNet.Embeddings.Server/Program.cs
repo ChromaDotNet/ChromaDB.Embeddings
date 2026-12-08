@@ -111,7 +111,7 @@ static IResult Error(int status, string message) => Results.Json(new ErrorRespon
 
 internal sealed record DenseRequest(string? Instructions, string[]? Texts);
 
-// num_tokens: the tokens read, with the instructions and <|endoftext|>, as the response of Chroma Cloud has them.
+// num_tokens: the tokens read, with the instructions and <|endoftext|>, as the response of Chroma Cloud had them.
 internal sealed record DenseResponse(float[][] Embeddings, [property: System.Text.Json.Serialization.JsonPropertyName("num_tokens")] long NumTokens);
 
 internal sealed record SparseRequest(string[]? Texts, string? Task, string? Target, [property: System.Text.Json.Serialization.JsonPropertyName("fetch_tokens")] JsonElement? FetchTokens);
