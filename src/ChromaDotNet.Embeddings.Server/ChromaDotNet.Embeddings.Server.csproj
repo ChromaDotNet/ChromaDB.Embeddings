@@ -3,9 +3,9 @@
 		<TargetFramework>net10.0</TargetFramework>
 		<Description>A service that computes chroma-cloud-qwen and chroma-cloud-splade as the embedding service of Chroma Cloud did, with the same requests and responses, for the clients of Chroma with CHROMA_EMBED_URL. It runs Qwen3-Embedding-0.6B and SPLADE with ChromaDotNet.Embeddings, on the CPU.</Description>
 		<PackageTags>$(PackageTags) qwen splade server dotnet-tool</PackageTags>
-		<!-- A version of its own: the service is new, the package of the models is at 1.0.0-preview.6. -->
+		<!-- A version of its own: the service is new, the package of the models is at 1.0.0-preview.7. -->
 		<VersionPrefix>0.1.0</VersionPrefix>
-		<VersionSuffix>preview.1</VersionSuffix>
+		<VersionSuffix>preview.2</VersionSuffix>
 		<IsPackable>true</IsPackable>
 		<PackAsTool>true</PackAsTool>
 		<ToolCommandName>chromadotnet-embed</ToolCommandName>
